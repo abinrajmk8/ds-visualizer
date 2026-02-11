@@ -4,6 +4,7 @@ function BubbleSort(){
     const [array , setArray] = useState([]);
     const [colors ,setColors] = useState([]);
     const [speed ,setSpeed] = useState(300);
+    const [size,setSize] = useState(5);
     const speedRef = useRef(300);
     const isSortingRef = useRef(false);
     const isPausedRef = useRef(false);
@@ -14,10 +15,9 @@ function BubbleSort(){
             await delay(100);
         }
     }
-    const generateArray = () =>{
-        const size = 6;
+    const generateArray = (CustomSize = size) =>{
         const temp = [];
-        for ( let i = 0 ; i < size ; i++){
+        for ( let i = 0 ; i < CustomSize ; i++){
             temp.push(Math.floor(Math.random()*100)+10);
         }
         setArray(temp);
@@ -85,7 +85,7 @@ function BubbleSort(){
     return (
         <div>
             <h2>Bubble Sort Visualizer</h2>
-            <button onClick={generateArray} disabled={isSorting}>
+            <button onClick={()=>generateArray()} disabled={isSorting}>
                 Generate Array
             </button>
             <button onClick={startBubbleSort} disabled={isSorting || array.length ===0}>
@@ -114,6 +114,23 @@ function BubbleSort(){
                 />
 
             </div>
+
+            {/* size slider */}
+            <div style = {{marginTop:"10px"}}>
+                <label >Size:</label>
+                <input
+                 type="range"
+                 min = "2"
+                 max = "20"
+                 value = {size}
+                 onChange={(e)=> {
+                    setSize(Number(e.target.value));
+                    generateArray(Number(e.target.value));
+                 }}
+                 disabled={isSorting}
+                 />
+            </div>
+
             <div style={
                 {
                 display : "flex",
