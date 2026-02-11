@@ -8,6 +8,7 @@ function BubbleSort(){
     const speedRef = useRef(300);
     const isSortingRef = useRef(false);
     const isPausedRef = useRef(false);
+    const BAR_WIDTH = 35; 
     const [isSorting,setIsSorting] = useState(false);
     const delay = (ms) => new Promise(resolve => setTimeout(resolve,ms));
     const waitIfPaused = async () =>{
@@ -147,17 +148,47 @@ function BubbleSort(){
                     key ={index}
                     style={
                         {
-                            width: "20px",
+                            width: `${BAR_WIDTH}px`,
                             height: `${value*2}px`,
                             background:colors[index],
                             transition:"0.2s",
+                            display:"flex",
+                            alignItems:"end",
+                            justifyContent:"center",
+                            fontSize:"12px",
+                            color:"white",
+                            fontWeight:"bold",
 
                         }
                     }
-                    >
+                    >{value}
                     </div>
                 ))}
+            </div> 
+            {/* index labels */}
+            <div
+                style = {{
+                    display:"flex",
+                    justifyContent : "center",
+                    gap : "5px",
+                    marginTop:"5px",
+                }}
+                >
+                    {array.map((_,index)=>(
+                        <div
+                            key={index}
+                            style={{
+                                width:`${BAR_WIDTH}px`,
+                                textAlign:"center",
+                                fontSize:"12px",
+                                color:"#444",
+                            }}
+                        >
+                            {index}
+                        </div>
+                    ))}
             </div>
+        
         </div>
     );
 }
