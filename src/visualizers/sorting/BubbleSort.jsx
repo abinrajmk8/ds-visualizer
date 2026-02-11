@@ -8,13 +8,19 @@ function BubbleSort(){
     const speedRef = useRef(300);
     const isSortingRef = useRef(false);
     const isPausedRef = useRef(false);
+    const [isPaused , setIsPaused] = useState(false);
     const BAR_WIDTH = 35; 
     const [isSorting,setIsSorting] = useState(false);
+
     const delay = (ms) => new Promise(resolve => setTimeout(resolve,ms));
     const waitIfPaused = async () =>{
         while ( isPausedRef.current){
             await delay(100);
         }
+    }
+    const togglePause = () =>{
+        isPausedRef.current = !isPausedRef.current;
+        setIsPaused(isPausedRef.current)
     }
     const generateArray = (CustomSize = size) =>{
         const temp = [];
@@ -81,6 +87,7 @@ function BubbleSort(){
         setIsSorting(false);
         isSortingRef.current = false;
         isPausedRef.current = false;
+        setIsPaused(false);
 
     };
     return (
@@ -92,11 +99,11 @@ function BubbleSort(){
             <button onClick={startBubbleSort} disabled={isSorting || array.length ===0}>
                 Sort
             </button>
-            <button onClick={()=> isPausedRef.current = true} disabled ={!isSortingRef.current}>
-                Pause
-            </button>
-            <button onClick={()=> isPausedRef.current = false} disabled={!isSortingRef.current}>
-                Resume
+            <button
+            onClick={togglePause}
+            disabled={!isSortingRef.current}
+            >
+                {isPaused? "Resume" : "Pause"}
             </button>
 
 
