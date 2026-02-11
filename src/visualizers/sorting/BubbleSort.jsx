@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useState,useRef } from "react";
 
 function BubbleSort(){
     const [array , setArray] = useState([]);
     const [colors ,setColors] = useState([]);
+    const [speed ,setSpeed] = useState(300);
+    const speedRef = useRef(300);
+    const [isSorting,setIsSorting] = useState(false);
     const delay = (ms) => new Promise(resolve => setTimeout(resolve,ms));
     const generateArray = () =>{
         const size = 6;
@@ -29,19 +32,20 @@ function BubbleSort(){
         return newColors
     }
     const startBubbleSort = async () => {
+        setIsSorting(true);
         let arr = [...array];
         let colorArr = [...colors]
         for (let i = 0; i < arr.length-1 ; i++){
             for (let j=0;j<arr.length-i-1;j++){
-                await delay(500);
+                await delay(900-speedRef.current);
                 // comparing 
                 colorArr = highlight(j,j+1,"yellow",colorArr, setColors);
-                await delay(500);
+                await delay(900-speedRef.current);
 
 
                 if (arr[j] > arr[j+1]){
                    colorArr =  highlight(j,j+1,"red",colorArr, setColors);
-                    await delay(500);
+                    await delay(900-speedRef.current);
                     let temp = arr[j];
                     arr[j] = arr[j+1];
                     arr[j+1] = temp;
@@ -59,12 +63,32 @@ function BubbleSort(){
         finalColors2[0] = "green";
         setColors(finalColors2);
         colorArr = [...finalColors2];
+        setIsSorting(false);
     };
     return (
         <div>
             <h2>Bubble Sort Visualizer</h2>
-            <button onClick={generateArray}>Generate Array</button>
-            <button onClick={startBubbleSort}>Sort</button>
+            <button onClick={generateArray} disabled={isSorting}>
+                Generate Array
+            </button>
+            <button onClick={startBubbleSort} disabled={isSorting || array.length ===0}>
+                Sort
+            </button>
+            {/* speed slider */}
+            <div style = {{marginTop:"10px"}}>
+                <label >Speed : </label>
+                <input
+                type="range"
+                min="50"
+                max="800"
+                value={speedRef.current}
+                onChange={ (e) => {
+                    speedRef.current = Number(e.target.value);
+                    setSpeed(Number(e.target.value));
+                }}
+                />
+
+            </div>
             <div style={
                 {
                 display : "flex",
