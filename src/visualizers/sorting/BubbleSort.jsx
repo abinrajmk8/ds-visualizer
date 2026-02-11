@@ -5,8 +5,15 @@ function BubbleSort(){
     const [colors ,setColors] = useState([]);
     const [speed ,setSpeed] = useState(300);
     const speedRef = useRef(300);
+    const isSortingRef = useRef(false);
+    const isPausedRef = useRef(false);
     const [isSorting,setIsSorting] = useState(false);
     const delay = (ms) => new Promise(resolve => setTimeout(resolve,ms));
+    const waitIfPaused = async () =>{
+        while ( isPausedRef.current){
+            await delay(100);
+        }
+    }
     const generateArray = () =>{
         const size = 6;
         const temp = [];
@@ -33,14 +40,19 @@ function BubbleSort(){
     }
     const startBubbleSort = async () => {
         setIsSorting(true);
+        isSortingRef.current = true
+        isPausedRef.current = false;
         let arr = [...array];
         let colorArr = [...colors]
         for (let i = 0; i < arr.length-1 ; i++){
             for (let j=0;j<arr.length-i-1;j++){
                 await delay(900-speedRef.current);
                 // comparing 
+                await waitIfPaused();
                 colorArr = highlight(j,j+1,"yellow",colorArr, setColors);
                 await delay(900-speedRef.current);
+                await waitIfPaused();
+
 
 
                 if (arr[j] > arr[j+1]){
@@ -52,8 +64,10 @@ function BubbleSort(){
 
                     setArray([...arr]);
                 }
+                await waitIfPaused();
                colorArr =  resetColors(j,j+1,colorArr, setColors);
             }
+            await waitIfPaused();
             const finalColors = [...colorArr];
             finalColors[arr.length-i-1] = "green";
             setColors(finalColors);
@@ -64,6 +78,9 @@ function BubbleSort(){
         setColors(finalColors2);
         colorArr = [...finalColors2];
         setIsSorting(false);
+        isSortingRef.current = false;
+        isPausedRef.current = false;
+
     };
     return (
         <div>
@@ -74,6 +91,14 @@ function BubbleSort(){
             <button onClick={startBubbleSort} disabled={isSorting || array.length ===0}>
                 Sort
             </button>
+            <button onClick={()=> isPausedRef.current = true} disabled ={!isSortingRef.current}>
+                Pause
+            </button>
+            <button onClick={()=> isPausedRef.current = false} disabled={!isSortingRef.current}>
+                Resume
+            </button>
+
+
             {/* speed slider */}
             <div style = {{marginTop:"10px"}}>
                 <label >Speed : </label>
