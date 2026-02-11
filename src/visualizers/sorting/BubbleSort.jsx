@@ -194,9 +194,28 @@ function BubbleSort(){
                         </div>
                     ))}
             </div>
-        </div>
+            </div>
+
+            {/* algorithm */}
+            <div className="mt-10 max-w-4xl mx-auto p-6 rounded-lg bg-gray-800 text-white shadow-lg">
+                <h3 className="text-xl font-bold mb-3">Algorithm</h3>
+                <p className="mb-3">
+                    Bubble Sort repeatedly steps through the list, compares adjacent elements 
+                    and swaps them if they are in the wrong order. This process is repeated 
+                    until the array becomes fully sorted.
+                </p>
+                <ol className="list-decimal ml-6 space-y-2">
+                    <li>Compare the current element with the next one.</li>
+                    <li>If the current element is greater, swap them.</li>
+                    <li>Move to the next pair and repeat.</li>
+                    <li>After each full pass, the largest unsorted element “bubbles” to the end.</li>
+                    <li>Reduce the range and repeat until no swaps are needed.</li>
+                </ol>
+            </div>
+
         
         </div>
+
     );
 }
 export default BubbleSort;
