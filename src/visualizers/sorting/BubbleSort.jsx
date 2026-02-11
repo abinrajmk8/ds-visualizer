@@ -91,25 +91,43 @@ function BubbleSort(){
 
     };
     return (
-        <div>
-            <h2>Bubble Sort Visualizer</h2>
-            <button onClick={()=>generateArray()} disabled={isSorting}>
-                Generate Array
+        <div className="flex flex-col items-center mt-8 p-4 text-white">
+            <h2 className="text-2xl font-bold mb-4">Bubble Sort Visualizer</h2>
+
+            {/* buttons */}
+            <div className="flex gap-3 mb-4">
+
+            <button
+            onClick={()=>generateArray()} 
+            disabled={isSorting}
+            className="px-4 py-2 bg-blue-600 text-white rounded shadow disabled:opacity-50"
+            >
+            Generate Array
             </button>
-            <button onClick={startBubbleSort} disabled={isSorting || array.length ===0}>
+
+            <button
+            onClick={startBubbleSort}
+            disabled={isSorting || array.length ===0}
+            className="px-4 py-2 bg-green-600 text-white rounded shadow disabled:opacity-50"
+            >
                 Sort
             </button>
+
             <button
             onClick={togglePause}
             disabled={!isSortingRef.current}
+            className="px-4 py-2 bg-yellow-600 text-white rounded shadow disabled:opacity-50"
             >
                 {isPaused? "Resume" : "Pause"}
             </button>
+            </div>
 
+            {/* sliders */}
 
+            <div className="flex gap-12 mb-4">
             {/* speed slider */}
-            <div style = {{marginTop:"10px"}}>
-                <label >Speed : </label>
+            <div className="flex flex-col item-center">
+                <span className="text-sm font-medium mb-1">Speed</span>
                 <input
                 type="range"
                 min="50"
@@ -118,14 +136,16 @@ function BubbleSort(){
                 onChange={ (e) => {
                     speedRef.current = Number(e.target.value);
                     setSpeed(Number(e.target.value));
+                    
                 }}
+                className="w-40 accent-blue-600"
                 />
 
             </div>
 
             {/* size slider */}
-            <div style = {{marginTop:"10px"}}>
-                <label >Size:</label>
+            <div className="flex flex-col items-center">
+                <span  className="text-sm front-medium mb-1">Size:</span>
                 <input
                  type="range"
                  min = "2"
@@ -136,35 +156,23 @@ function BubbleSort(){
                     generateArray(Number(e.target.value));
                  }}
                  disabled={isSorting}
+                 className="w-40 accent-green-600"
                  />
+             </div>
             </div>
 
-            <div style={
-                {
-                display : "flex",
-                alignItems : "end",
-                gap : "5px",
-                height : "300px",
-                marginTop:"20px",
-                }
-            }
-            >
+            {/* bar box */}
+            <div className="p-4 rounded-lg shadow w-full max-w-4xl border border-gray-600">
+                <div className="flex items-end justify-center gap-2 h-72">
                 {array.map((value , index ) =>(
-
                     <div
                     key ={index}
+                    className="flex justify-center items-end font-bold text-white transition-all"
                     style={
                         {
                             width: `${BAR_WIDTH}px`,
                             height: `${value*2}px`,
                             background:colors[index],
-                            transition:"0.2s",
-                            display:"flex",
-                            alignItems:"end",
-                            justifyContent:"center",
-                            fontSize:"12px",
-                            color:"white",
-                            fontWeight:"bold",
 
                         }
                     }
@@ -172,29 +180,21 @@ function BubbleSort(){
                     </div>
                 ))}
             </div> 
-            {/* index labels */}
-            <div
-                style = {{
-                    display:"flex",
-                    justifyContent : "center",
-                    gap : "5px",
-                    marginTop:"5px",
-                }}
-                >
+            {/* index row */}
+            <div className="flex justify-center gap-2 mt-2">
                     {array.map((_,index)=>(
                         <div
                             key={index}
+                            className="text-center text-sm text-gray-400"
                             style={{
                                 width:`${BAR_WIDTH}px`,
-                                textAlign:"center",
-                                fontSize:"12px",
-                                color:"#444",
                             }}
                         >
                             {index}
                         </div>
                     ))}
             </div>
+        </div>
         
         </div>
     );
