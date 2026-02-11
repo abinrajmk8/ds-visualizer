@@ -1,0 +1,98 @@
+import { useState } from "react";
+
+function BubbleSort(){
+    const [array , setArray] = useState([]);
+    const [colors ,setColors] = useState([]);
+    const delay = (ms) => new Promise(resolve => setTimeout(resolve,ms));
+    const generateArray = () =>{
+        const size = 6;
+        const temp = [];
+        for ( let i = 0 ; i < size ; i++){
+            temp.push(Math.floor(Math.random()*100)+10);
+        }
+        setArray(temp);
+        setColors(new Array(size).fill("blue"));
+        console.log(temp);
+    }
+    const highlight = (index1, index2,color,colorArr,setColors)=> {
+        const newColors = [...colorArr];
+        newColors[index1] = color;
+        newColors[index2] = color;
+        setColors(newColors);
+        return newColors;
+    }
+    const resetColors = (index1,index2,colorArr,setColors) => {
+        const newColors = [...colorArr];
+        if (newColors[index1]!=="green") newColors[index1] = "blue";
+        if (newColors[index2]!=="green") newColors[index2] = "blue";
+        setColors(newColors);
+        return newColors
+    }
+    const startBubbleSort = async () => {
+        let arr = [...array];
+        let colorArr = [...colors]
+        for (let i = 0; i < arr.length-1 ; i++){
+            for (let j=0;j<arr.length-i-1;j++){
+                await delay(500);
+                // comparing 
+                colorArr = highlight(j,j+1,"yellow",colorArr, setColors);
+                await delay(500);
+
+
+                if (arr[j] > arr[j+1]){
+                   colorArr =  highlight(j,j+1,"red",colorArr, setColors);
+                    await delay(500);
+                    let temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+
+                    setArray([...arr]);
+                }
+               colorArr =  resetColors(j,j+1,colorArr, setColors);
+            }
+            const finalColors = [...colorArr];
+            finalColors[arr.length-i-1] = "green";
+            setColors(finalColors);
+            colorArr = [...finalColors];
+        }
+        const finalColors2 = [...colorArr];
+        finalColors2[0] = "green";
+        setColors(finalColors2);
+        colorArr = [...finalColors2];
+    };
+    return (
+        <div>
+            <h2>Bubble Sort Visualizer</h2>
+            <button onClick={generateArray}>Generate Array</button>
+            <button onClick={startBubbleSort}>Sort</button>
+            <div style={
+                {
+                display : "flex",
+                alignItems : "end",
+                gap : "5px",
+                height : "300px",
+                marginTop:"20px",
+                }
+            }
+            >
+                {array.map((value , index ) =>(
+
+                    <div
+                    key ={index}
+                    style={
+                        {
+                            width: "20px",
+                            height: `${value*2}px`,
+                            background:colors[index],
+                            transition:"0.2s",
+
+                        }
+                    }
+                    >
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+export default BubbleSort;
