@@ -1,4 +1,5 @@
 import { useState,useRef } from "react";
+import { bubbleSortPairs } from "./bubbleSortPairs.js";
 
 function BubbleSort(){
     const [array , setArray] = useState([]);
@@ -51,34 +52,27 @@ function BubbleSort(){
         isPausedRef.current = false;
         let arr = [...array];
         let colorArr = [...colors]
-        for (let i = 0; i < arr.length-1 ; i++){
-            for (let j=0;j<arr.length-i-1;j++){
-                await delay(900-speedRef.current);
-                // comparing 
-                await waitIfPaused();
-                colorArr = highlight(j,j+1,"yellow",colorArr, setColors);
-                await delay(900-speedRef.current);
-                await waitIfPaused();
-
-
-
-                if (arr[j] > arr[j+1]){
-                   colorArr =  highlight(j,j+1,"red",colorArr, setColors);
-                    await delay(900-speedRef.current);
-                    let temp = arr[j];
-                    arr[j] = arr[j+1];
-                    arr[j+1] = temp;
-
-                    setArray([...arr]);
-                }
-                await waitIfPaused();
-               colorArr =  resetColors(j,j+1,colorArr, setColors);
-            }
+        for (const { left, right, completesPass } of bubbleSortPairs(arr.length)) {
+            await delay(900 - speedRef.current);
             await waitIfPaused();
-            const finalColors = [...colorArr];
-            finalColors[arr.length-i-1] = "green";
-            setColors(finalColors);
-            colorArr = [...finalColors];
+            colorArr = highlight(left, right, "yellow", colorArr, setColors);
+            await delay(900 - speedRef.current);
+            await waitIfPaused();
+
+            if (arr[left] > arr[right]) {
+                colorArr = highlight(left, right, "red", colorArr, setColors);
+                await delay(900 - speedRef.current);
+                [arr[left], arr[right]] = [arr[right], arr[left]];
+                setArray([...arr]);
+            }
+
+            await waitIfPaused();
+            colorArr = resetColors(left, right, colorArr, setColors);
+            if (completesPass) {
+                colorArr = [...colorArr];
+                colorArr[right] = "green";
+                setColors(colorArr);
+            }
         }
         const finalColors2 = [...colorArr];
         finalColors2[0] = "green";
