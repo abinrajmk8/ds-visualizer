@@ -1,5 +1,5 @@
 import { useState,useRef } from "react";
-import { bubbleSortPairs } from "./bubbleSortPairs.js";
+import { animateBubbleSort } from "./animateBubbleSort.js";
 
 function BubbleSort(){
     const [array , setArray] = useState([]);
@@ -30,55 +30,21 @@ function BubbleSort(){
         setArray(temp);
         setColors(new Array(CustomSize).fill("blue"));
     }
-    const highlight = (index1, index2,color,colorArr,setColors)=> {
-        const newColors = [...colorArr];
-        newColors[index1] = color;
-        newColors[index2] = color;
-        setColors(newColors);
-        return newColors;
-    }
-    const resetColors = (index1,index2,colorArr,setColors) => {
-        const newColors = [...colorArr];
-        if (newColors[index1]!=="green") newColors[index1] = "blue";
-        if (newColors[index2]!=="green") newColors[index2] = "blue";
-        setColors(newColors);
-        return newColors
-    }
     const startBubbleSort = async () => {
         setIsSorting(true);
         isPausedRef.current = false;
-        let arr = [...array];
-        let colorArr = [...colors]
-        for (const { left, right, completesPass } of bubbleSortPairs(arr.length)) {
-            await delay(900 - speedRef.current);
-            await waitIfPaused();
-            colorArr = highlight(left, right, "yellow", colorArr, setColors);
-            await delay(900 - speedRef.current);
-            await waitIfPaused();
-
-            if (arr[left] > arr[right]) {
-                colorArr = highlight(left, right, "red", colorArr, setColors);
-                await delay(900 - speedRef.current);
-                [arr[left], arr[right]] = [arr[right], arr[left]];
-                setArray([...arr]);
-            }
-
-            await waitIfPaused();
-            colorArr = resetColors(left, right, colorArr, setColors);
-            if (completesPass) {
-                colorArr = [...colorArr];
-                colorArr[right] = "green";
-                setColors(colorArr);
-            }
+        try {
+            await animateBubbleSort(array, colors, {
+                delay: () => delay(900 - speedRef.current),
+                waitIfPaused,
+                onValues: setArray,
+                onColors: setColors,
+            });
+        } finally {
+            setIsSorting(false);
+            isPausedRef.current = false;
+            setIsPaused(false);
         }
-        const finalColors2 = [...colorArr];
-        finalColors2[0] = "green";
-        setColors(finalColors2);
-        colorArr = [...finalColors2];
-        setIsSorting(false);
-        isPausedRef.current = false;
-        setIsPaused(false);
-
     };
     return (
         <div className="flex flex-col items-center mt-8 p-4 text-white">
