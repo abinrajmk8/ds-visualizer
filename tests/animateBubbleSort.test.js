@@ -16,3 +16,7 @@ async function recordAnimation(values, colors = values.map(() => "blue")) {
 test("no updates for empty input", async () => {
     assert.deepEqual(await recordAnimation([]), []);
 });
+
+test("a single bar ending green", async () => {
+    assert.deepEqual(await recordAnimation([7]), [["colors", ["green"]]]);
+});
