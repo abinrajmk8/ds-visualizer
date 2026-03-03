@@ -20,3 +20,9 @@ test("no updates for empty input", async () => {
 test("a single bar ending green", async () => {
     assert.deepEqual(await recordAnimation([7]), [["colors", ["green"]]]);
 });
+
+test("ordered pairs never swapping", async () => {
+    const events = await recordAnimation([1, 2]);
+    assert.deepEqual(events.filter(([kind]) => kind === "values"), []);
+    assert.ok(events.every(([kind, values]) => kind !== "colors" || !values.includes("red")));
+});
