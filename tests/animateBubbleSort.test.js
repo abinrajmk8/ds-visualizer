@@ -26,3 +26,8 @@ test("ordered pairs never swapping", async () => {
     assert.deepEqual(events.filter(([kind]) => kind === "values"), []);
     assert.ok(events.every(([kind, values]) => kind !== "colors" || !values.includes("red")));
 });
+
+test("comparison color for adjacent bars", async () => {
+    const events = await recordAnimation([1, 2]);
+    assert.deepEqual(events[2], ["colors", ["yellow", "yellow"]]);
+});
