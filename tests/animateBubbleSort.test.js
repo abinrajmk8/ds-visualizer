@@ -31,3 +31,10 @@ test("comparison color for adjacent bars", async () => {
     const events = await recordAnimation([1, 2]);
     assert.deepEqual(events[2], ["colors", ["yellow", "yellow"]]);
 });
+
+test("red bars preceding a swap", async () => {
+    const events = await recordAnimation([2, 1]);
+    const swap = events.findIndex(([kind]) => kind === "values");
+    assert.deepEqual(events[swap - 2], ["colors", ["red", "red"]]);
+    assert.deepEqual(events[swap], ["values", [1, 2]]);
+});
