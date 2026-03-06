@@ -38,3 +38,9 @@ test("red bars preceding a swap", async () => {
     assert.deepEqual(events[swap - 2], ["colors", ["red", "red"]]);
     assert.deepEqual(events[swap], ["values", [1, 2]]);
 });
+
+test("settled bars returning to blue", async () => {
+    const events = await recordAnimation([2, 1]);
+    const swap = events.findIndex(([kind]) => kind === "values");
+    assert.deepEqual(events[swap + 2], ["colors", ["blue", "blue"]]);
+});
