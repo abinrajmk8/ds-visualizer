@@ -44,3 +44,9 @@ test("settled bars returning to blue", async () => {
     const swap = events.findIndex(([kind]) => kind === "values");
     assert.deepEqual(events[swap + 2], ["colors", ["blue", "blue"]]);
 });
+
+test("the first completed pass", async () => {
+    const events = await recordAnimation([3, 2, 1]);
+    const first = events.find(([kind, values]) => kind === "colors" && values.includes("green"));
+    assert.deepEqual(first, ["colors", ["blue", "blue", "green"]]);
+});
