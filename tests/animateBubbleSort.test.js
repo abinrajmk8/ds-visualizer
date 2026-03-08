@@ -50,3 +50,10 @@ test("the first completed pass", async () => {
     const first = events.find(([kind, values]) => kind === "colors" && values.includes("green"));
     assert.deepEqual(first, ["colors", ["blue", "blue", "green"]]);
 });
+
+test("sorted suffix colors remaining green", async () => {
+    const colors = (await recordAnimation([3, 2, 1])).filter(([kind]) => kind === "colors");
+    const marked = colors.findIndex(([, values]) => values[2] === "green");
+    assert.ok(marked >= 0);
+    assert.ok(colors.slice(marked).every(([, values]) => values[2] === "green"));
+});
