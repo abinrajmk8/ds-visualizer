@@ -57,3 +57,8 @@ test("sorted suffix colors remaining green", async () => {
     assert.ok(marked >= 0);
     assert.ok(colors.slice(marked).every(([, values]) => values[2] === "green"));
 });
+
+test("all bars ending green", async () => {
+    const events = await recordAnimation([3, 1, 2]);
+    assert.deepEqual(events.at(-1), ["colors", ["green", "green", "green"]]);
+});
