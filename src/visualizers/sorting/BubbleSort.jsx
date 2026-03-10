@@ -7,7 +7,6 @@ function BubbleSort(){
     const [speed ,setSpeed] = useState(300);
     const [size,setSize] = useState(5);
     const speedRef = useRef(300);
-    const isSortingRef = useRef(false);
     const isPausedRef = useRef(false);
     const [isPaused , setIsPaused] = useState(false);
     const BAR_WIDTH = 35; 
@@ -29,8 +28,7 @@ function BubbleSort(){
             temp.push(Math.floor(Math.random()*100)+10);
         }
         setArray(temp);
-        setColors(new Array(size).fill("blue"));
-        console.log(temp);
+        setColors(new Array(CustomSize).fill("blue"));
     }
     const highlight = (index1, index2,color,colorArr,setColors)=> {
         const newColors = [...colorArr];
@@ -48,7 +46,6 @@ function BubbleSort(){
     }
     const startBubbleSort = async () => {
         setIsSorting(true);
-        isSortingRef.current = true
         isPausedRef.current = false;
         let arr = [...array];
         let colorArr = [...colors]
@@ -79,7 +76,6 @@ function BubbleSort(){
         setColors(finalColors2);
         colorArr = [...finalColors2];
         setIsSorting(false);
-        isSortingRef.current = false;
         isPausedRef.current = false;
         setIsPaused(false);
 
@@ -109,7 +105,7 @@ function BubbleSort(){
 
             <button
             onClick={togglePause}
-            disabled={!isSortingRef.current}
+            disabled={!isSorting}
             className="px-4 py-2 bg-yellow-600 text-white rounded shadow disabled:opacity-50"
             >
                 {isPaused? "Resume" : "Pause"}
@@ -126,7 +122,7 @@ function BubbleSort(){
                 type="range"
                 min="50"
                 max="800"
-                value={speedRef.current}
+                value={speed}
                 onChange={ (e) => {
                     speedRef.current = Number(e.target.value);
                     setSpeed(Number(e.target.value));
