@@ -62,3 +62,8 @@ test("all bars ending green", async () => {
     const events = await recordAnimation([3, 1, 2]);
     assert.deepEqual(events.at(-1), ["colors", ["green", "green", "green"]]);
 });
+
+test("descending arrays sorting in order", async () => {
+    const events = await recordAnimation([5, 4, 3, 2, 1]);
+    assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [1, 2, 3, 4, 5]]);
+});
