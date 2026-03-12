@@ -67,3 +67,8 @@ test("descending arrays sorting in order", async () => {
     const events = await recordAnimation([5, 4, 3, 2, 1]);
     assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [1, 2, 3, 4, 5]]);
 });
+
+test("equal values avoiding swaps", async () => {
+    const events = await recordAnimation([2, 2, 2]);
+    assert.equal(events.filter(([kind]) => kind === "values").length, 0);
+});
