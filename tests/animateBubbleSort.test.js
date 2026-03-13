@@ -72,3 +72,8 @@ test("equal values avoiding swaps", async () => {
     const events = await recordAnimation([2, 2, 2]);
     assert.equal(events.filter(([kind]) => kind === "values").length, 0);
 });
+
+test("duplicate values surviving sorting", async () => {
+    const events = await recordAnimation([2, 1, 2, 1]);
+    assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [1, 1, 2, 2]]);
+});
