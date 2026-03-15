@@ -77,3 +77,8 @@ test("duplicate values surviving sorting", async () => {
     const events = await recordAnimation([2, 1, 2, 1]);
     assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [1, 1, 2, 2]]);
 });
+
+test("negative values sorting numerically", async () => {
+    const events = await recordAnimation([1, -1, 0, -2]);
+    assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [-2, -1, 0, 1]]);
+});
