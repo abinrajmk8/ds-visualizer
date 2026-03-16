@@ -82,3 +82,9 @@ test("negative values sorting numerically", async () => {
     const events = await recordAnimation([1, -1, 0, -2]);
     assert.deepEqual(events.findLast(([kind]) => kind === "values"), ["values", [-2, -1, 0, 1]]);
 });
+
+test("the source array staying intact", async () => {
+    const source = Object.freeze([2, 3, 1]);
+    await recordAnimation(source);
+    assert.deepEqual(source, [2, 3, 1]);
+});
