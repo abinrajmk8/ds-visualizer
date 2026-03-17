@@ -88,3 +88,9 @@ test("the source array staying intact", async () => {
     await recordAnimation(source);
     assert.deepEqual(source, [2, 3, 1]);
 });
+
+test("the source colors staying intact", async () => {
+    const colors = Object.freeze(["blue", "blue"]);
+    await recordAnimation([2, 1], colors);
+    assert.deepEqual(colors, ["blue", "blue"]);
+});
