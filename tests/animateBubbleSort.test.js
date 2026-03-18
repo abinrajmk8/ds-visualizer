@@ -94,3 +94,8 @@ test("the source colors staying intact", async () => {
     await recordAnimation([2, 1], colors);
     assert.deepEqual(colors, ["blue", "blue"]);
 });
+
+test("independent array snapshots", async () => {
+    const swaps = (await recordAnimation([3, 2, 1])).filter(([kind]) => kind === "values");
+    assert.deepEqual(swaps.map(([, values]) => values), [[2, 3, 1], [2, 1, 3], [1, 2, 3]]);
+});
