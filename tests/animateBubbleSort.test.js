@@ -99,3 +99,10 @@ test("independent array snapshots", async () => {
     const swaps = (await recordAnimation([3, 2, 1])).filter(([kind]) => kind === "values");
     assert.deepEqual(swaps.map(([, values]) => values), [[2, 3, 1], [2, 1, 3], [1, 2, 3]]);
 });
+
+test("independent color snapshots", async () => {
+    const colors = (await recordAnimation([2, 1])).filter(([kind]) => kind === "colors");
+    assert.deepEqual(colors.map(([, values]) => values), [
+        ["yellow", "yellow"], ["red", "red"], ["blue", "blue"], ["blue", "green"], ["green", "green"],
+    ]);
+});
