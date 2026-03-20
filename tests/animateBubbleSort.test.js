@@ -106,3 +106,8 @@ test("independent color snapshots", async () => {
         ["yellow", "yellow"], ["red", "red"], ["blue", "blue"], ["blue", "green"], ["green", "green"],
     ]);
 });
+
+test("pause checks before revealing comparisons", async () => {
+    const events = await recordAnimation([2, 1]);
+    assert.deepEqual(events.slice(0, 3), [["delay"], ["pause"], ["colors", ["yellow", "yellow"]]]);
+});
