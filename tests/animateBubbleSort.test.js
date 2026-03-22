@@ -116,3 +116,8 @@ test("pause checks before selecting a swap", async () => {
     const events = await recordAnimation([2, 1]);
     assert.deepEqual(events.slice(3, 6), [["delay"], ["pause"], ["colors", ["red", "red"]]]);
 });
+
+test("pause checks before settling the pair", async () => {
+    const events = await recordAnimation([1, 2]);
+    assert.deepEqual(events.slice(3, 7), [["delay"], ["pause"], ["pause"], ["colors", ["blue", "blue"]]]);
+});
