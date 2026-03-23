@@ -121,3 +121,20 @@ test("pause checks before settling the pair", async () => {
     const events = await recordAnimation([1, 2]);
     assert.deepEqual(events.slice(3, 7), [["delay"], ["pause"], ["pause"], ["colors", ["blue", "blue"]]]);
 });
+
+test("the animation awaiting a paused comparison", async () => {
+    let resume;
+    const paused = new Promise((resolve) => { resume = resolve; });
+    const colors = [];
+    const animation = animateBubbleSort([1, 2], ["blue", "blue"], {
+        delay: async () => {},
+        waitIfPaused: () => paused,
+        onValues: () => {},
+        onColors: (snapshot) => colors.push(snapshot),
+    });
+    await Promise.resolve();
+    assert.deepEqual(colors, []);
+    resume();
+    await animation;
+    assert.deepEqual(colors.at(-1), ["green", "green"]);
+});
