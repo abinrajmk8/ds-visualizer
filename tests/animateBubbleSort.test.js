@@ -138,3 +138,13 @@ test("the animation awaiting a paused comparison", async () => {
     await animation;
     assert.deepEqual(colors.at(-1), ["green", "green"]);
 });
+
+test("a rejected delay stopping the animation", async () => {
+    const error = new Error("Animation interrupted");
+    await assert.rejects(animateBubbleSort([2, 1], ["blue", "blue"], {
+        delay: async () => { throw error; },
+        waitIfPaused: async () => assert.fail("Unexpected pause"),
+        onValues: () => assert.fail("Unexpected swap"),
+        onColors: () => assert.fail("Unexpected color update"),
+    }), error);
+});
