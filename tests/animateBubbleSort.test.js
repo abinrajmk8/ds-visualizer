@@ -148,3 +148,9 @@ test("a rejected delay stopping the animation", async () => {
         onColors: () => assert.fail("Unexpected color update"),
     }), error);
 });
+
+test("independent simultaneous animations", async () => {
+    const [left, right] = await Promise.all([recordAnimation([2, 1]), recordAnimation([4, 3])]);
+    assert.deepEqual(left.find(([kind]) => kind === "values"), ["values", [1, 2]]);
+    assert.deepEqual(right.find(([kind]) => kind === "values"), ["values", [3, 4]]);
+});
